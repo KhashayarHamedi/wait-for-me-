@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -16,23 +17,68 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-accent hover:bg-accent-hover text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105;
+    @apply bg-gradient-to-r from-accent to-purple-600 hover:from-purple-600 hover:to-accent text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-110 hover:rotate-1 shadow-glow hover:shadow-glow-xl;
+    background-size: 200% 200%;
+    animation: gradient-x 3s ease infinite;
   }
   
   .btn-secondary {
-    @apply bg-berlin-light hover:bg-berlin-gray text-white font-medium py-3 px-6 rounded-lg transition-all duration-200 border border-gray-600;
+    @apply bg-berlin-light hover:bg-berlin-gray text-white font-semibold py-4 px-8 rounded-xl transition-all duration-300 border-2 border-accent hover:border-neon-blue transform hover:scale-105 hover:shadow-neon-blue;
+  }
+  
+  .btn-neon {
+    @apply bg-transparent border-2 border-neon-blue text-neon-blue font-bold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-110 hover:bg-neon-blue hover:text-black hover:shadow-neon-blue;
+    text-shadow: 0 0 10px currentColor;
+  }
+  
+  .btn-glow {
+    @apply bg-gradient-to-r from-neon-pink to-neon-blue text-white font-bold py-4 px-8 rounded-xl transition-all duration-500 transform hover:scale-110 animate-glow;
+    background-size: 300% 300%;
+    animation: gradient-x 2s ease infinite, glow 2s ease-in-out infinite alternate;
   }
   
   .card {
-    @apply bg-berlin-gray rounded-xl p-6 border border-gray-800 shadow-xl;
+    @apply bg-berlin-gray/80 backdrop-blur-lg rounded-2xl p-8 border border-gray-700/50 shadow-2xl transition-all duration-500 hover:scale-105 hover:shadow-glow-lg;
+    background: linear-gradient(145deg, rgba(26, 26, 26, 0.9), rgba(42, 42, 42, 0.7));
+  }
+  
+  .card-glow {
+    @apply bg-berlin-gray/80 backdrop-blur-lg rounded-2xl p-8 border border-accent/30 shadow-glow transition-all duration-500 hover:scale-105 hover:shadow-glow-xl hover:border-neon-blue/50;
+    background: linear-gradient(145deg, rgba(26, 26, 26, 0.9), rgba(42, 42, 42, 0.7));
   }
   
   .input-field {
-    @apply bg-berlin-light border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent;
+    @apply bg-berlin-light/80 backdrop-blur-sm border-2 border-gray-600 rounded-xl px-6 py-4 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition-all duration-300 hover:border-neon-blue/50;
   }
   
   .gradient-text {
-    @apply bg-gradient-to-r from-accent to-purple-500 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-neon-blue via-neon-pink to-neon-purple bg-clip-text text-transparent font-bold;
+    background-size: 300% 300%;
+    animation: gradient-x 3s ease infinite;
+  }
+  
+  .neon-text {
+    @apply text-neon-blue font-bold;
+    text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor;
+    animation: neon-glow 2s ease-in-out infinite alternate;
+  }
+  
+  .hero-title {
+    @apply text-6xl md:text-8xl font-black;
+    background: linear-gradient(45deg, #00f5ff, #ff10f0, #39ff14, #bc13fe);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-x 4s ease infinite;
+    text-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+  }
+  
+  .floating-element {
+    @apply animate-float;
+  }
+  
+  .language-selector {
+    @apply bg-berlin-gray/90 backdrop-blur-md border border-accent/30 rounded-xl p-2 transition-all duration-300 hover:border-neon-blue/50 hover:shadow-glow;
   }
 }
 
